@@ -8,7 +8,7 @@ import { runInNewContext } from 'node:vm';
 import '../dashboard/engine.js';
 
 const { parseSnapshot, buildRadar, validateBoard, ageDays, collectPeers, valueProtocol, farmPlan } = globalThis.RadarEngine;
-const snapshotPath = new URL('../input/snapshot.json', import.meta.url);
+const snapshotPath = process.env.TOKENRADAR_SNAPSHOT ?? '/input/snapshot.json';
 const text = readFileSync(snapshotPath, 'utf8');
 const snapshot = parseSnapshot(text);
 const clone = x => JSON.parse(JSON.stringify(x));

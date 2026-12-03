@@ -6,3 +6,10 @@
 /transcripts*.tar.gz
 /*.gitbundle
 /.env*
+# Sealed competition input and generated validation evidence live outside the repo.
+/input/
+/docs/browser-validation.json
+/docs/github-readiness.json
+/docs/output-validation.json
+/docs/pre-submit-check.json
+/docs/reproducibility.json

@@ -9,7 +9,8 @@ import { serveOutput } from './serve.mjs';
 
 const executablePath = process.env.CHROME_PATH ?? process.env.PUPPETEER_EXECUTABLE_PATH;
 assert(executablePath, 'Set CHROME_PATH or PUPPETEER_EXECUTABLE_PATH to an installed Chrome.');
-const build = spawnSync(process.execPath, ['main.ts', '--input', 'input/snapshot.json', '--output', 'out', '--data-only'], { encoding: 'utf8' });
+const snapshotPath = process.env.TOKENRADAR_SNAPSHOT ?? '/input/snapshot.json';
+const build = spawnSync(process.execPath, ['main.ts', '--input', snapshotPath, '--output', 'out', '--data-only'], { encoding: 'utf8' });
 assert.equal(build.status, 0, build.stderr);
 const rows = JSON.parse(readFileSync('out/board.json', 'utf8')).rows;
 const checks = [];

@@ -6,7 +6,7 @@ import { buildDossier } from '../vendor/makefun-board.ts';
 import '../dashboard/engine.js';
 
 const directory = resolve(process.argv[2] ?? 'out');
-const snapshot = globalThis.RadarEngine.parseSnapshot(readFileSync('input/snapshot.json', 'utf8'));
+const snapshot = globalThis.RadarEngine.parseSnapshot(readFileSync(process.env.TOKENRADAR_SNAPSHOT ?? '/input/snapshot.json', 'utf8'));
 const boardBytes = readFileSync(join(directory, 'board.json'));
 const board = JSON.parse(boardBytes).rows;
 globalThis.RadarEngine.validateBoard(board, snapshot);

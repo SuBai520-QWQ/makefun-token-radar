@@ -1,7 +1,7 @@
 // Verify the sandbox entry needs only Node and produces identical complete outputs.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -15,9 +15,12 @@ function manifest(directory, at = directory) {
   });
 }
 try {
-  for (const name of ['main.ts', 'package.json', 'dashboard', 'vendor', 'input', 'screenshots']) {
+  const snapshotPath = process.env.TOKENRADAR_SNAPSHOT ?? '/input/snapshot.json';
+  for (const name of ['main.ts', 'package.json', 'dashboard', 'vendor', 'screenshots']) {
     cpSync(name, join(scratch, name), { recursive: true });
   }
+  mkdirSync(join(scratch, 'input'), { recursive: true });
+  cpSync(snapshotPath, join(scratch, 'input', 'snapshot.json'));
   assert(!existsSync(join(scratch, 'node_modules')));
   for (const output of ['first', 'second']) {
     const run = spawnSync(process.execPath, ['main.ts', '--input', 'input/snapshot.json', '--output', output],
