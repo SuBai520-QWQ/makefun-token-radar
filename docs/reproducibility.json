@@ -1,0 +1,54 @@
+{
+  "result": "pass",
+  "runtime": "v22.23.4",
+  "isolated_runs": 2,
+  "installed_runtime_dependencies": 0,
+  "file_count": 11,
+  "manifest_sha256": "2cfd6524bd0c3b5d93697286e9cc8b84e48a1352706d697403b70ed62d7bb2b8",
+  "files": [
+    {
+      "file": "board.json",
+      "sha256": "ed49322b11b1ef5bfde0f414316c26a48c7b8f5f8c9b600fd7409b6d1be1df39"
+    },
+    {
+      "file": "dashboard/app.css",
+      "sha256": "95751980c47ef87dc2052e8051432a8611c32f44679bb5124a242a1c16c369cd"
+    },
+    {
+      "file": "dashboard/app.js",
+      "sha256": "a62f53db1078b468bfa36eb85f28e72538f06f93ff00dcc96b662fd70f59fcf7"
+    },
+    {
+      "file": "dashboard/engine.js",
+      "sha256": "49083574ba2ae103798e9cb20a3e8da427715fd90efe5bbdfd3a622db8d7c07d"
+    },
+    {
+      "file": "dashboard/index.html",
+      "sha256": "60041f14aeffe21720e0311b98c9611e20e73db2e804ab5f94099cd07d471c84"
+    },
+    {
+      "file": "data.js",
+      "sha256": "9017b70f7aa0c4a24b95fb8f60440dc5a79dd0111056767f4665dc695fe2f7f0"
+    },
+    {
+      "file": "dossier.json",
+      "sha256": "da2e77d7a6f3867d768411562fe64867fd98d8649045b051d2d67f689f9428d5"
+    },
+    {
+      "file": "screenshots/1-board.png",
+      "sha256": "6a12c4657250c6eb0cd095486fa6ec6ddb4f1a006e3083574ea11efa5673b6af"
+    },
+    {
+      "file": "screenshots/2-detail.png",
+      "sha256": "54f50011e67c7d84788750f0fe7a257cd118d44c9bfdf2b5ffe06bffd436eabc"
+    },
+    {
+      "file": "screenshots/3-filtered.png",
+      "sha256": "2057f76d9f98e60c11cfc48d7cff22dee39f5e0bf1fa3bd2c4bb2c8b1b20323b"
+    },
+    {
+      "file": "screenshots/4-model.png",
+      "sha256": "a046a57478e333add6afde0b1f99a1f005ba9bfe2488a7522625fe052ab27ed5"
+    }
+  ]
+}

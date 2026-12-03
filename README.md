@@ -39,6 +39,12 @@ node scripts/verify-output.mjs
 
 The screenshot script uses Puppeteer with an explicitly selected Chrome executable, blocks external requests, exercises real controls, and saves the board, protocol detail, and filtered views under `screenshots/`. The final program rebuilds the dossier from these actual images and its dashboard source using the kit's unmodified `vendor/makefun-board.ts`.
 
+![Launch board](screenshots/1-board.png)
+
+[Protocol research](screenshots/2-detail.png) · [Filtered early candidates](screenshots/3-filtered.png) · [Model controls](screenshots/4-model.png)
+
+Browser and artifact checks are recorded in [docs/browser-validation.json](docs/browser-validation.json) and [docs/output-validation.json](docs/output-validation.json). Rebuild locally with `npm run build:local`, then run `npm run verify`.
+
 The kit explicitly has **no local scoring grade**. Its pre-submit `check` validates the commit and recorded transcripts; make.fun runs the scoring grade on the server after submission. Submission details and validation results are recorded in [STATUS.md](STATUS.md).
 
 ## Provenance

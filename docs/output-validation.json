@@ -1,0 +1,50 @@
+{
+  "result": "pass",
+  "kind": "local-artifact-validation",
+  "checks": [
+    "dashboard_files",
+    "board_file",
+    "sorted_by_value",
+    "coverage",
+    "farm_steps",
+    "screenshots",
+    "dossier_matches"
+  ],
+  "ranked_rows": 196,
+  "watchlist_coverage": "40/40",
+  "dashboard_bytes": 64872,
+  "source_text_bytes": 65217,
+  "dossier_bytes": 1314475,
+  "board_sha256": "ed49322b11b1ef5bfde0f414316c26a48c7b8f5f8c9b600fd7409b6d1be1df39",
+  "dossier_sha256": "da2e77d7a6f3867d768411562fe64867fd98d8649045b051d2d67f689f9428d5",
+  "screenshots": [
+    {
+      "name": "1-board.png",
+      "width": 1440,
+      "height": 1200,
+      "bytes": 242778,
+      "sha256": "6a12c4657250c6eb0cd095486fa6ec6ddb4f1a006e3083574ea11efa5673b6af"
+    },
+    {
+      "name": "2-detail.png",
+      "width": 1440,
+      "height": 1440,
+      "bytes": 258617,
+      "sha256": "54f50011e67c7d84788750f0fe7a257cd118d44c9bfdf2b5ffe06bffd436eabc"
+    },
+    {
+      "name": "3-filtered.png",
+      "width": 1440,
+      "height": 1200,
+      "bytes": 239709,
+      "sha256": "2057f76d9f98e60c11cfc48d7cff22dee39f5e0bf1fa3bd2c4bb2c8b1b20323b"
+    },
+    {
+      "name": "4-model.png",
+      "width": 1440,
+      "height": 1200,
+      "bytes": 194110,
+      "sha256": "a046a57478e333add6afde0b1f99a1f005ba9bfe2488a7522625fe052ab27ed5"
+    }
+  ]
+}

@@ -13,9 +13,19 @@ submission; transcript bundling and submission are handled centrally**.
   filters on navigation and hidden navigation at narrow widths.
 - Replaced compressed CSS with readable source, improved text contrast and size,
   and kept the complete dashboard source within the dossier's 65,536-byte text cap.
-- First real Chrome pass: all 11 browser check groups passed, including 34
+- Final real Chrome pass: all 11 browser check groups passed, including 34
   category/status detail examples, phone/tablet/landscape layouts, model controls,
   keyboard focus, file loading and zero external requests or page errors.
+- Captured and visually reviewed four real Chrome 156 screenshots: board,
+  protocol detail, filtered early candidates and model controls. Each is below
+  512 KiB, with dimensions within the kit's limits.
+- Built the final dossier: **1,314,475 bytes**; all dashboard source is present
+  in its **65,217-byte** text. All seven local artifact conditions pass.
+- Node **22.23.4** passes all 9 tests. Two isolated builds without `node_modules`
+  produce byte-identical complete output and match the local build.
+- Validation evidence is in `docs/browser-validation.json`,
+  `docs/output-validation.json` and `docs/reproducibility.json`. Reproduction and
+  central submission instructions are in `docs/HANDOFF.md`.
 - Confirmed the sealed snapshot and vendored dossier builder match the kit hashes.
 - Rechecked public competition requirements: open, no entry fee, same deadline.
 - GitHub repository exists and is public, created after opening; About already
@@ -29,10 +39,8 @@ submission; transcript bundling and submission are handled centrally**.
   `transcripts_present`, expected while the central bundle is pending.
 
 ## Finishing
-1. Refresh all four genuine Chrome captures against the final readable source,
-   rebuild the dossier and save browser/artifact validation reports.
-2. Verify Node 22 execution and reproducible output; commit the final evidence.
-3. Push the finished history and verify GitHub's public branch and metadata.
+- Commit the final evidence, push the finished history and verify GitHub's public
+  branch and metadata. Re-run the source pre-submit check at that committed revision.
 
 ## Central handoff only
 - Bundle all original recorded build sessions, including interrupted sessions and
