@@ -1,0 +1,15 @@
+{
+  "name": "token-radar-peer-lens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An offline, snapshot-driven token launch research radar for make.fun token-radar-01.",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node main.ts",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": { "puppeteer-core": "^24.37.2" },
+  "license": "MIT"
+}
