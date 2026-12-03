@@ -1,2 +1,8 @@
-/run.log
+/run*.log
 /token-radar-01-kit/
+/node_modules/
+/out/
+/.local/
+/transcripts*.tar.gz
+/*.gitbundle
+/.env*
