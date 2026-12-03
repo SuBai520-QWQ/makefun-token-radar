@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, lstatSync } from 'node:fs';
+import { readFileSync, readdirSync, lstatSync, writeFileSync } from 'node:fs';
 import { resolve, join, relative, extname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { buildDossier } from '../vendor/makefun-board.ts';
@@ -12,6 +12,7 @@ const board = JSON.parse(boardBytes).rows;
 globalThis.RadarEngine.validateBoard(board, snapshot);
 assert(boardBytes.length <= 8 * 1024 * 1024, 'Board exceeds 8 MiB');
 assert(board.length >= 100 && board.length <= 4000, 'Board row count');
+assert(board.every(row => typeof row.name === 'string' && row.name.trim()), 'Board names must be nonempty');
 const dashboard = [];
 function walk(path) {
   for (const name of readdirSync(path)) {
@@ -72,4 +73,15 @@ const dossier = JSON.parse(actual);
 for (const file of dashboard.filter(file => /\.(?:html|css|js|json|mjs|svg|md|txt)$/.test(file.file))) {
   assert(dossier.text.includes(file.bytes.toString('utf8').trimEnd()), `Dossier truncates ${relative(directory, file.file)}`);
 }
-console.log(JSON.stringify({ result: 'pass', ranked_rows: board.length, watchlist_coverage: `${snapshot.watchlist.length}/${snapshot.watchlist.length}`, dashboard_bytes: total, dossier_bytes: actual.length, screenshots: evidence }, null, 2));
+const covered = snapshot.watchlist.filter(slug => board.some(row => row.slug === slug)).length;
+const report = {
+  result: 'pass', kind: 'local-artifact-validation',
+  checks: ['dashboard_files', 'board_file', 'sorted_by_value', 'coverage', 'farm_steps', 'screenshots', 'dossier_matches'],
+  ranked_rows: board.length, watchlist_coverage: `${covered}/${snapshot.watchlist.length}`,
+  dashboard_bytes: total, source_text_bytes: Buffer.byteLength(dossier.text), dossier_bytes: actual.length,
+  board_sha256: createHash('sha256').update(boardBytes).digest('hex'),
+  dossier_sha256: createHash('sha256').update(actual).digest('hex'), screenshots: evidence
+};
+const rendered = JSON.stringify(report, null, 2) + '\n';
+if (process.argv[3]) writeFileSync(process.argv[3], rendered);
+console.log(rendered);

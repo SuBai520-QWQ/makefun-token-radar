@@ -140,32 +140,32 @@ function farmPlan(p, age) {
   const capital = p.tvl_usd >= 100000000 ? 100 : 50;
   let action = '', risk = '', mode = 'conditional';
   if (cat === 'dexs') {
-    action = `If ${p.name} documents a supported spot pair on ${chain}, swap $${capital} once for an asset you actually need; record the pair, slippage limit and receipt. Do not manufacture volume.`;
+    action = `If ${p.name} supports your spot pair on ${chain}, swap $${capital} once for an asset you need. Set a slippage limit and save the receipt; never manufacture volume.`;
     risk = 'Swap slippage, asset volatility and contract loss';
   } else if (cat.includes('lending') && !cat.includes('uncollateralized')) {
-    action = `If a public ${p.name} supply market accepts your asset on ${chain}, supply $${capital} without borrowing; choose a market with sufficient withdrawal liquidity and record the receipt.`;
+    action = `If ${p.name} accepts your asset on ${chain}, supply $${capital} without borrowing. Check withdrawal liquidity and save the supply receipt.`;
     risk = 'Bad debt, collateral concentration and withdrawal liquidity';
   } else if (cat === 'cdp' || cat === 'collateral markets' || cat === 'collateral management') {
-    action = `If ${p.name} offers a documented small vault on ${chain}, inspect its liquidation ratio before depositing $${capital}; avoid recursive borrowing and mint nothing unless the minimum and debt fees fit your budget.`;
+    action = `If ${p.name} offers a small vault on ${chain}, inspect liquidation rules before depositing $${capital}. Mint no debt unless minimums and fees fit the budget; avoid recursive borrowing.`;
     risk = 'Liquidation, debt fees and stable-asset depeg';
   } else if (cat.includes('yield') || cat.includes('curator') || cat.includes('allocator') || cat === 'farm' || cat === 'indexes' || cat === 'liquidity manager') {
-    action = `If ${p.name} links a public vault or pool on ${chain}, inspect its underlying venue, withdrawal delay and accepted asset, then deposit $${capital}; record the vault and share receipt.`;
+    action = `If ${p.name} links a public vault on ${chain}, check its asset, underlying venue and withdrawal delay. Deposit $${capital} and save the vault address and share receipt.`;
     risk = 'Underlying-vault contracts, lockups and strategy losses';
   } else if (cat === 'staking pool' || cat === 'restaking') {
-    action = `If ${p.name} documents native-asset staking on ${chain}, stake $${capital} equivalent only after reading slashing and unbonding rules; save the position identifier and withdrawal procedure.`;
+    action = `If ${p.name} offers native staking on ${chain}, check slashing and unbonding rules, then stake $${capital} equivalent. Save the position ID and exit procedure.`;
     risk = 'Slashing, unbonding delays and validator concentration';
   } else if (cat === 'derivatives' || cat === 'options' || cat === 'synthetics' || cat === 'prediction market' || cat === 'basis trading') {
-    action = `If ${p.name} publishes a public testnet or non-trading deposit program on ${chain}, use that documented path first. Do not open leveraged or event-risk positions merely to seek an unconfirmed reward.`;
+    action = `Check ${p.name} for an official testnet or non-trading program on ${chain}. Use only a documented route; avoid leveraged or event-risk trades for unconfirmed rewards.`;
     risk = 'Trading losses, liquidation, settlement and regional restrictions';
     mode = 'watch-only';
   } else {
-    action = `Research ${p.name}'s official ${p.category ?? 'product'} documentation and access requirements. The snapshot cannot establish a public deposit path; keep this a watch-only idea until asset support, access and exit are verified.`;
+    action = `Read ${p.name}'s ${p.category ?? 'product'} documentation. No public deposit path is established; stay watch-only until supported assets, access and exit are verified.`;
     risk = 'Access restrictions, minimum investment and unverified product mechanics';
     mode = 'watch-only';
   }
   if (!chain) {
     mode = 'watch-only';
-    action = `Research ${p.name}'s supported network and official product flow before using it. The snapshot names no chain, so no funding or transaction route can be inferred.`;
+    action = `Research ${p.name}'s supported network first. The snapshot names no chain, so no transaction route can be inferred.`;
   }
   const [gasLow, gasHigh] = gasRange(chain);
   const spending = mode === 'conditional';
@@ -177,16 +177,16 @@ function farmPlan(p, age) {
     eligibility: 'Unverified. Check current official terms; no points or airdrop is inferred from TVL.',
     chain: chain ?? 'Unreported', mode };
   const steps = [
-    `Verify ${p.name}'s official documentation, current token record, region, asset support and any published incentive terms on ${chain ?? 'its documented chain'}. If access or minimums cannot be verified, stop. Cost: $0. Time: 15 minutes.`,
+    `Verify ${p.name}'s official docs, token status, region, supported assets and incentive terms on ${chain ?? 'its documented chain'}. Stop if access or minimums are unclear. Cost: $0. Time: 15 minutes.`,
     spending
-      ? `Use a separate wallet and verify the withdrawal path before funding ${chain}. Cap exposed capital at $${capital}; reserve an assumed $${gasLow}-$${gasHigh} total network budget for setup and exit. Capital is at risk, not a fee. Time: 10 minutes.`
-      : `Keep live capital and transaction spending at $0 while access and reward mechanics remain unverified. Read the documented minimum, funding and exit flow; use an official public testnet only if available. Time: 10 minutes.`,
-    `${action} ${spending ? `Cost: $${capital} exposed capital plus network fees within the stated estimate.` : 'Cost: $0 live funds; testnet availability is unverified.'} Time: ${spending ? 10 : 15} minutes.`,
-    `Review ${p.name} once a week for changes to asset support, withdrawal liquidity and documented terms; save dates and position identifiers. Add transactions only for genuine use, never to fabricate activity. Cost: $0 assumed incremental spending. Time: 10 minutes a week.`,
-    `Reassess after ${hold} days; this is a planning review window, not a claimed qualification period. ${spending ? 'Leave only the chosen risk budget exposed and exit early if its risks change.' : 'Remain watch-only unless public access and an acceptable exit are documented.'} Cost: no new capital assumed. Time: 10 minutes.`,
+      ? `Verify the exit before funding a separate wallet on ${chain}. Risk at most $${capital} capital; reserve an assumed $${gasLow}-$${gasHigh} for setup and exit fees. Capital is at risk, not a fee. Time: 10 minutes.`
+      : `Keep live capital and fees at $0. Read minimums, funding and exit rules; use an official testnet only if available. Time: 10 minutes.`,
+    `${action} Cost: ${spending ? `$${capital} exposed capital, plus estimated gas above.` : '$0 live funds; testnet unverified.'} Time: ${spending ? 10 : 15} minutes.`,
+    `Review ${p.name}'s supported assets, withdrawal liquidity and official terms weekly. Save dates and position IDs. Transact only for genuine use. Cost: $0 assumed new spending. Time: 10 minutes per week.`,
+    `Reassess at ${hold} days: a review window, not a qualification period. ${spending ? 'Exit early if risks change.' : 'Stay watch-only until access and exit are verified.'} Cost: $0 new capital. Time: 10 minutes.`,
     spending
-      ? `At review, withdraw, redeem or reverse the documented position and record realized fees and any loss; allow for lockups, and remove approvals if the chain supports them. Exit gas is included in the estimate, not guaranteed. Time: 10 minutes plus any protocol delay.`
-      : `Record whether a public low-risk route has become available; if not, archive this idea without a transaction. Check only official reward notices and keep expected airdrop income at $0. Cost: $0. Time: 5 minutes.`
+      ? `Withdraw or redeem; record fees and losses. Allow for lockups and revoke approvals where supported. Exit gas is included in the estimate. Time: 10 minutes plus protocol delays.`
+      : `If no verified route exists, archive without transacting. Check official reward notices; assume $0 airdrop income. Cost: $0. Time: 5 minutes.`
   ];
   return { plan, farm_steps: steps };
 }
@@ -213,10 +213,10 @@ function buildRadar(snapshot, overrides = {}) {
   const methodology = {
     version: 'Peer Lens 1.0',
     formula: 'TVL × peer MCap/TVL multiple × growth factor × tracking-age factor × valuation scale',
-    peer_method: 'Positive-cap token peers, one observation per token identity. Ratios winsorized at global P10/P90; category quartiles shrink geometrically to the global quartiles with weight n/(n+5); multiples bounded to 0.02-4. No usable peers: assumed 0.25×, quartiles 0.125×/0.5×.',
-    growth_method: 'Growth factor = 1 + growth_weight × clamp(7d TVL change, -60, 100)/100. Missing growth is neutral (0%). Default weight 0.5; no compounding or forecast.',
-    maturity_method: 'Tracking-age factor = 1 - maturity_weight + maturity_weight × min(age_days,1095)/1095. Missing age assumes 365 days. Default weight 0.3. listed_at dates tracking, not launch or the start of tokenless operation.',
-    range_method: 'Low/base/high use shrunken peer P25/P50/P75 with the same growth and age assumptions. Sensitivity cases, not confidence bounds, probabilities or price targets.',
+    peer_method: 'Deduplicate positive-cap tokens; winsorize ratios at global P10/P90. Category quartiles shrink geometrically to global quartiles with weight n/(n+5), bounded to 0.02-4×. No peers: assume 0.25× base, 0.125×/0.5× bounds.',
+    growth_method: '1 + growth_weight × clamp(7d TVL change,-60,100)/100. Default weight 0.5; missing growth uses 0%. No compounding.',
+    maturity_method: '1 - maturity_weight + maturity_weight × min(age_days,1095)/1095. Default weight 0.3; missing age assumes 365 days. Age measures tracking, not launch or token absence.',
+    range_method: 'Low/base/high use shrunken peer P25/P50/P75 with identical growth and age factors. Sensitivity cases, not confidence bounds or price targets.',
     limitations: ['No token recorded is metadata, not proof that no token exists or will launch.',
       'Implied value is a conditional market-cap analogue; no token supply, FDV, price, launch probability or farmer allocation is modeled.',
       'TVL is not revenue and may be duplicated across related protocols. Family metadata is absent; extra candidates require entity verification.',

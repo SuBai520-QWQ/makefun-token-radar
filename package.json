@@ -8,6 +8,8 @@
   "scripts": {
     "test": "node --test",
     "build": "node main.ts",
+    "build:local": "node main.ts --input input/snapshot.json --output out",
+    "verify": "node scripts/verify-output.mjs",
     "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": { "puppeteer-core": "^24.37.2" },
