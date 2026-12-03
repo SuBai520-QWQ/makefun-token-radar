@@ -30,17 +30,22 @@ submission; transcript bundling and submission are handled centrally**.
 - Rechecked public competition requirements: open, no entry fee, same deadline.
 - GitHub repository exists and is public, created after opening; About already
   has the competition homepage and `makefun` topic. README has all 3 live badges;
-  MIT license and wallet ownership claim are committed.
+  MIT license and wallet ownership claim are committed. Main was pushed; the
+  validated code commit is `8eb69e10e9d2f343828715d7c1534e2bd8018438`.
+- GitHub readiness check confirms a public repository, post-opening creation,
+  `main` branch, correct homepage/topic, pushed commit, owner claim and three live
+  badges. Evidence: `docs/github-readiness.json`.
 - Attempted the official local grade using Node's `--use-env-proxy`: it explicitly
   refuses because this program/v1 kit publishes no scorer or reference data.
   The entry's artifact verifier passes; this is not a server score.
 - Ran the official pre-submit check without transcripts. Local license,
   entrypoint, size and competition-window checks pass. Its only failure is
-  `transcripts_present`, expected while the central bundle is pending.
+  `transcripts_present`, expected while the central bundle is pending. Evidence:
+  `docs/pre-submit-check.json`; rerun at final receipt with the central bundle.
 
 ## Finishing
-- Commit the final evidence, push the finished history and verify GitHub's public
-  branch and metadata. Re-run the source pre-submit check at that committed revision.
+- Re-run the official check against the final pushed revision with the central
+  transcript bundle, then submit centrally and record the server receipt/score.
 
 ## Central handoff only
 - Bundle all original recorded build sessions, including interrupted sessions and

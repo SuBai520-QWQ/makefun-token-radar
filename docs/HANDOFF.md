@@ -69,3 +69,6 @@ are adjudicated by the service at submission.
 The repository includes `.makefun/owner.json`, an MIT license, and the three
 competition-specific README badges. GitHub About must retain
 `https://make.fun/bounty/token-radar-01` as its homepage and the `makefun` topic.
+Current metadata and commit verification: [github-readiness.json](github-readiness.json).
+The final check without transcripts is recorded in [pre-submit-check.json](pre-submit-check.json);
+its sole failure is `transcripts_present`.

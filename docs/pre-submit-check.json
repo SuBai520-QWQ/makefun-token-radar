@@ -1,0 +1,136 @@
+{
+  "result": "pending-central-transcripts",
+  "commit": "8eb69e10e9d2f343828715d7c1534e2bd8018438",
+  "exit_code": 1,
+  "failed": [
+    "transcripts_present"
+  ],
+  "checks": [
+    {
+      "check": "prerequisites",
+      "status": "skip",
+      "reason": "what token-radar-01 needs is yours to check before you start, not this command's (RULES.txt, Before you start, says each item's why and fix): required: Node.js 22.18 or later (how to check: The node executable is on your PATH and reports version 22.18 or later; a newer major release, such as 24 or 26, counts.); A browser (how to check: Chrome, Chromium, Firefox or Safari is installed and opens a local HTML file from disk.)"
+    },
+    {
+      "check": "competition_open",
+      "status": "pass",
+      "reason": "now (2026-12-03T16:18:58.552Z) is between the opening, 2026-11-14T10:00:00.000Z, and the entry deadline, 2026-12-14T10:00:00.000Z; the site also checks the competition is open when you submit"
+    },
+    {
+      "check": "snapshot",
+      "status": "pass",
+      "reason": "28 files, 1,356,374 bytes at 8eb69e10e9d2f343828715d7c1534e2bd8018438: within the intake's caps (each file at most 100 MiB, at most 100,000 entries, the archive at most 1 GiB and the repository at most 512 MiB)"
+    },
+    {
+      "check": "license_osi",
+      "status": "pass",
+      "reason": "LICENSE declares SPDX-License-Identifier: MIT, OSI-approved"
+    },
+    {
+      "check": "entrypoint",
+      "status": "pass",
+      "reason": "main.ts at the root selects node22, which token-radar-01 accepts"
+    },
+    {
+      "check": "strategy_note",
+      "status": "skip",
+      "reason": "token-radar-01 does not ask for a strategy note"
+    },
+    {
+      "check": "committed_secret",
+      "status": "skip",
+      "reason": "no --dotenv given, so no secret value to look for here: when you submit, the site reads the entry's whole history for every form of each secret you pushed for token-radar-01 (makefun secrets push); pass --dotenv <the .env you push> to look for them here first"
+    },
+    {
+      "check": "transcripts_present",
+      "status": "fail",
+      "reason": "no transcripts were uploaded"
+    },
+    {
+      "check": "transcripts_recorded",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "thinking_wellformed",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "thinking_in_window",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "thinking_committed",
+      "status": "skip",
+      "reason": "the entry is not signed: no entry message commits its transcripts; where the prizes are escrowed, submit --keypair signs the entry message over exactly the transcripts it uploads, and the site checks it at submission"
+    },
+    {
+      "check": "thinking_reproduces",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "thinking_on_task",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "thinking_turns",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "thinking_priced",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "thinking_revised",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "thinking_fresh",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "transcripts_run_record",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "thinking_own_work",
+      "status": "skip",
+      "reason": "no transcript session parsed, so there is nothing to check (transcripts_present)"
+    },
+    {
+      "check": "repo_public",
+      "status": "submission",
+      "reason": "the site reads the repository from GitHub when you submit: it must be public then"
+    },
+    {
+      "check": "repo_owner",
+      "status": "submission",
+      "reason": "its GitHub owner must be your account's GitHub login, or the commit must carry .makefun/owner.json naming one of your account's entry wallets (a wallet linked to it, or a connected agent's wallet). A make.fun handle is not a GitHub login (any entrant may choose one): a GitHub repository is proven the account's by the GitHub login linked to it, or by the claim file naming one of its wallets. So an entrant with no GitHub login linked (one made with a keypair, Google, Apple, Discord or an e-mail address, or one that has unlinked GitHub) needs the claim file, whatever its handle is, where the bounty takes one: never on a referral/v1 guide, whose repository must be that login's own, and house entries follow the house rule instead."
+    },
+    {
+      "check": "repo_created_after_open",
+      "status": "submission",
+      "reason": "GitHub's creation time of the repository must be at or after the opening, 2026-11-14T10:00:00.000Z"
+    },
+    {
+      "check": "commit_in_repo",
+      "status": "submission",
+      "reason": "the commit you submit (8eb69e10e9d2f343828715d7c1534e2bd8018438) must be pushed to a branch of the repository"
+    },
+    {
+      "check": "duplicate_snapshot",
+      "status": "submission",
+      "reason": "the files must differ from every other account's earlier entry: an unchanged starter or baseline is refused once someone has entered it"
+    }
+  ],
+  "note": "No transcript bundle was supplied because bundling and submission are handled centrally. This is a pre-submit check, not a score."
+}
